@@ -97,11 +97,11 @@
       <div class="final-card">
         <p class="promise" style="font-size:1.05rem">I wanted this song to be part of this little page for you.</p>
         <p style="color:#ffd0e1;font-size:1.2rem;margin:18px 0 8px">Khat — Navjot Ahuja</p>
-        <button class="btn" id="playSong" type="button">Play our song ♡</button>
-        <div id="songPlayer" style="display:none;margin-top:22px">
+        <button class="btn" id="playSong" type="button">If the song doesn’t start, tap here ♡</button>
+        <div id="songPlayer" style="display:block;margin-top:22px">
           <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px">
             <iframe title="Khat by Navjot Ahuja — official YouTube audio"
-              src="https://www.youtube-nocookie.com/embed/LUgpPmj6nR8?autoplay=1&rel=0"
+              src="https://www.youtube-nocookie.com/embed/LUgpPmj6nR8?autoplay=1&playsinline=1&rel=0"
               style="position:absolute;inset:0;width:100%;height:100%;border:0"
               allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
           </div>
@@ -135,8 +135,12 @@
     }
     setInterval(floatHeart,900);
     const playSongButton = document.getElementById('playSong');
+    // The player is visible on page load and requests autoplay.
+    // Browsers may block audible autoplay until the visitor interacts.
     playSongButton.addEventListener('click', () => {
       document.getElementById('songPlayer').style.display = 'block';
+      const playerFrame = document.querySelector('#songPlayer iframe');
+      playerFrame.src = playerFrame.src;
       playSongButton.textContent = 'Our song is playing ♡';
       playSongButton.disabled = true;
     });
